@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修改密码</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+    <script src="icons.js"></script>
+
+    <div class="workspace-view security-view">
+        <header class="workspace-header" data-drag-region>
+            <div class="workspace-heading">
+                <span class="workspace-mark"><svg><use href="#icon-shield"></use></svg></span>
+                <h1 id="security-title">修改密码</h1>
+            </div>
+            <div class="workspace-actions">
+                <button id="btn-security-cancel" class="ghost" type="button">取消</button>
+                <button id="btn-security-save" class="primary" type="button">
+                    <svg><use href="#icon-save"></use></svg>
+                    保存
+                </button>
+                <button id="btn-security-close" class="icon-button" type="button" title="返回主界面" aria-label="返回主界面">
+                    <svg><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="security-body">
+            <section class="card">
+                <label id="current-password-field" class="field">
+                    <span>当前密码</span>
+                    <input id="security-current-password" type="password" autocomplete="current-password">
+                </label>
+                <label class="field">
+                    <span>新密码</span>
+                    <input id="security-new-password" type="password" autocomplete="new-password" placeholder="至少 6 位">
+                </label>
+                <label class="field">
+                    <span>确认密码</span>
+                    <input id="security-confirm-password" type="password" autocomplete="new-password">
+                </label>
+                <div id="security-error" class="form-error"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-root" class="modal-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+
+    <script src="common.js"></script>
+    <script src="security.js"></script>
+</body>
+</html>
+

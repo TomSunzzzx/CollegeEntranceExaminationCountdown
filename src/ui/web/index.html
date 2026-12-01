@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高考倒计时</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <script src="icons.js"></script>
+
+    <div id="app">
+        <section id="main-view" class="view main-view">
+            <div id="main-stage" class="stage main-stage"></div>
+            <div class="main-toolbar" role="toolbar">
+                <button id="btn-about" class="icon-button" type="button" title="关于本软件" aria-label="关于本软件">
+                    <svg><use href="#icon-info"></use></svg>
+                </button>
+                <div id="settings-menu" class="toolbar-menu">
+                    <button id="btn-settings" class="icon-button" type="button" title="设置" aria-label="设置" aria-haspopup="menu" aria-expanded="false">
+                        <svg><use href="#icon-settings"></use></svg>
+                    </button>
+                    <div id="settings-menu-panel" class="toolbar-menu-panel" role="menu">
+                        <button class="toolbar-menu-item" type="button" role="menuitem" data-settings-page="edit">
+                            <svg><use href="#icon-layers"></use></svg>
+                            <span>编辑窗口与元素</span>
+                        </button>
+                        <button class="toolbar-menu-item" type="button" role="menuitem" data-settings-page="schedule">
+                            <svg><use href="#icon-clock"></use></svg>
+                            <span>编辑时间表</span>
+                        </button>
+                        <button class="toolbar-menu-item" type="button" role="menuitem" data-settings-page="security">
+                            <svg><use href="#icon-shield"></use></svg>
+                            <span>修改密码</span>
+                        </button>
+                    </div>
+                </div>
+                <span class="toolbar-separator"></span>
+                <button id="btn-maximize" class="icon-button" type="button" title="最大化" aria-label="最大化">
+                    <svg><use href="#icon-maximize"></use></svg>
+                </button>
+                <button id="btn-close" class="icon-button danger" type="button" title="关闭" aria-label="关闭">
+                    <svg><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <footer id="branding" class="branding">
+                <span>孙培煊</span>
+                <span class="branding-dot">·</span>
+                <span>苏州矽励科技有限公司</span>
+                <button id="btn-github" class="branding-link" type="button" title="打开公司官网">
+                    公司官网
+                    <svg><use href="#icon-external"></use></svg>
+                </button>
+            </footer>
+            <button id="btn-temp-close" class="temp-close-button" type="button">临时关闭</button>
+        </section>
+    </div>
+
+    <div id="modal-root" class="modal-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+    <div id="undo-root" class="undo-root"></div>
+
+    <script src="common.js"></script>
+    <script src="renderer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间表</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+    <script src="icons.js"></script>
+
+    <div class="workspace-view schedule-view">
+        <header class="workspace-header" data-drag-region>
+            <div class="workspace-heading">
+                <span class="workspace-mark"><svg><use href="#icon-clock"></use></svg></span>
+                <h1>时间表</h1>
+            </div>
+            <div class="workspace-actions">
+                <button id="btn-schedule-cancel" class="ghost" type="button">取消</button>
+                <button id="btn-schedule-save" class="primary" type="button">
+                    <svg><use href="#icon-save"></use></svg>
+                    保存
+                </button>
+                <button id="btn-schedule-close" class="icon-button" type="button" title="返回主界面" aria-label="返回主界面">
+                    <svg><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="schedule-body">
+            <section class="card">
+                <div class="card-head">
+                    <h3>日常时间段</h3>
+                    <button id="btn-add-normal-range" class="ghost" type="button">
+                        <svg><use href="#icon-plus"></use></svg>
+                        添加时间段
+                    </button>
+                </div>
+                <div id="normal-range-list" class="range-list"></div>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h3>特殊日期</h3>
+                    <label class="switch-field inline">
+                        <input id="special-enabled" type="checkbox" class="switch">
+                        <span>启用</span>
+                    </label>
+                </div>
+                <div id="special-date-list" class="date-list"></div>
+                <div class="inline-add">
+                    <input id="special-date-input" type="date">
+                    <button id="btn-add-special-date" class="ghost" type="button">添加日期</button>
+                </div>
+                <div class="card-head sub-head">
+                    <h3>特殊时间段</h3>
+                    <button id="btn-add-special-range" class="ghost" type="button">
+                        <svg><use href="#icon-plus"></use></svg>
+                        添加时间段
+                    </button>
+                </div>
+                <div id="special-range-list" class="range-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-root" class="modal-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+
+    <script src="common.js"></script>
+    <script src="schedule.js"></script>
+</body>
+</html>
+

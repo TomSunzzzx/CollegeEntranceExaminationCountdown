@@ -1,186 +1,69 @@
 # 高考倒计时
-* 高考倒计时，自动显示剩余天数，可以自由编辑配置和皮肤
-* 于3月开始编写，以后持续更新
-* 注意事项请看文档
-* docx文档是以前版本的，目前在更新
-* 文件夹内已经有上个版本的可执行文件，下载后解压即可使用
----
-注意事项
-* 如有需要修改时间、皮肤等设置，请参考下面的文档，目前程序功能不全。
-## 时间修改，打开`config.json`文件  
-### 1. 修改日常时间，请找到
-```json
-{"schedule": {
-        "normal": [
-            [
-                "7:59",
-                "8:40"
-            ],
-            [
-                "8:49",
-                "9:30"
-            ],
-            [
-                "10:8",
-                "10:50"
-            ],
-            [
-                "10:59",
-                "11:45"
-            ],
-            [
-                "14:0",
-                "14:40"
-            ],
-            [
-                "14:49",
-                "15:30"
-            ],
-            [
-                "16:10",
-                "16:50"
-            ],
-            [
-                "16:59",
-                "17:35"
-            ],
-            [
-                "18:10",
-                "19:50"
-            ]
-        ]
-}
+
+面向高考一体机展示场景的倒计时桌面程序。2.0.0 使用 pywebview + HTML / CSS / JavaScript 重写，支持无边框置底展示、可视化编辑、皮肤、时间表和管理密码。
+
+作者：孙培煊  
+Copyright © 2026 苏州矽励科技有限公司  
+公司官网：https://xili-ai.github.io/
+
+## 功能
+
+- 自动计算并显示高考剩余天数。
+- 主窗口无边框、可置底，适合一体机长期展示。
+- 主界面悬浮设置菜单，支持编辑、时间表和修改密码。
+- 编辑窗口左侧 1:1 预览，右侧工具栏可收起。
+- 支持元素拖动、字体、颜色、图片、层级、透明度和显示状态。
+- 支持窗口尺寸、位置、透明度、置底和居中。
+- 支持皮肤预设、皮肤导入导出和背景图片。
+- 支持日常时间段、特殊日期和特殊时间段。
+- 管理密码使用 PBKDF2 哈希，并通过 Windows DPAPI 保护。
+- 配置自动校验和修复，损坏时不会导致程序崩溃。
+- 支持临时关闭和 5 秒透明度撤销。
+- 提供 EXE 与一键安装包，支持开机自启、快捷方式、卸载和重置密码。
+
+## 环境
+
+- Windows 10 / 11
+- Python 3.8+
+- 依赖见 `requirements.txt`
+
+## 开发运行
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.main
 ```
-修改日常时间  
-格式为hour:miniute，24小时制。若要添加请在上一行加逗号，添加列表。两个值分别为起止时间。请使用英文符号，可以参照文件中的方法编写  
-### 2.修改特殊时间请找到
-```json
-{"special": {
-            "state": "negative",
-            "activeDays": [],
-            "schedule": [
-                [
-                    "7:59",
-                    "8:40"
-                ],
-                [
-                    "8:49",
-                    "9:30"
-                ],
-                [
-                    "10:8",
-                    "10:50"
-                ],
-                [
-                    "10:59",
-                    "11:45"
-                ],
-                [
-                    "14:0",
-                    "14:40"
-                ],
-                [
-                    "14:49",
-                    "15:30"
-                ],
-                [
-                    "16:10",
-                    "16:50"
-                ],
-                [
-                    "16:59",
-                    "17:35"
-                ]
-            ]
-        }
-    }
+
+## 测试
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
 ```
-  
-此时间在特定日期使用，程序会在指定日期使用此时间，不会使用`normal`时间  
-修改时间方法与修改日常时间一致  
-  
-其中`state`是开启状态，值只可以是`active`（开）、`negative`（关）  
-  
-`activeDays`记录开启时间，其类型为列表，列表中数字+1代表对应天数  
-如：0代表星期一、1代表星期二以此类推  
-  
-> 注意！当`state`为`negative`时，即便`activeDays`有值，也不会生效！
 
+## 构建
 
-## 皮肤路径修改，打开`config.json`文件
-### 找到
-```json
-{"skin": "skin/originalskin.json"}
+```powershell
+.\build\build_all.ps1
 ```
-默认原皮肤放在skin文件夹下，如果要导入手动编写的皮肤，请填写完整路径及文件名  
 
-## 桌面模式修改
-暂不支持，后续会编写
+构建产物位于 `build\output\`。详细说明见 [build/README.md](build/README.md)。
 
-## 皮肤文件修改，默认原皮肤放在`../skin/`目录下，打开已有json文件或新建一个json文件（可以用txt、vscode等软件编辑）
-这是一份编写好的皮肤文件示例
-```json
-{
-    "backgrounds": {
-        "type": "color",
-        "color": null
-    },
-    "size": "650x450",
-    "elements": [
-        {
-            "type": "text",
-            "color": "black",
-            "contents": "\u8ddd\u79bb\u9ad8\u8003\u4ec5\u5269",
-            "pos": "55,100",
-            "size": "2,12",
-            "fontsize": 35
-        },
-        {
-            "type": "$days",
-            "color": "red",
-            "pos": "385,100",
-            "size": "2,3",
-            "fontsize": 35
-        },
-        {
-            "type": "text",
-            "color": "black",
-            "contents": "\u5929",
-            "pos": "475,100",
-            "size": "2,3",
-            "fontsize": 35
-        },
-        {
-            "type": "$couragements",
-            "color": "red",
-            "pos": "30,250",
-            "size": "2,50",
-            "fontsize": 15
-        },
-        {
-            "type": "text",
-            "color": "black",
-            "contents": "\u63d0\u793a\uff1a\u6559\u5e08\u4e0a\u8bfe\u671f\u95f4\u53ef\u4ee5\u70b9\u51fb\u201c\u4e34\u65f6\u5173\u95ed\u201d\u5173\u95ed\u7a0b\u5e8f\uff01",
-            "pos": "100,350",
-            "size": "2,50",
-            "fontsize": 10
-        }
-    ]
-}
-```
-`backgrouds`：设置背景，下级的`type`可以为`color`或者`img`，设置`color`时背景为纯色，在`color`键中可以设置对应颜色，`null`为默认颜色，输入颜色英文（有些不支持）或者对应16进制编码就可以设置。设置`img`时，背景为图片，在`pic_path`键中设置对应图片路径，暂时没有测试，最好图片格式为gif静态图。  
-> 注意：当`type`是`color`时，下面的只能为`color`键，不能是`pic_path`，同样，当`type`是`img`时，下面只能为`pic_path`，不能是`color`。设置图片时，即使图片为动图，也不会生效！
+## 数据目录
 
-`size`：设置窗口大小，格式：widthxheight，中间的`x`是小写的x，两边为整数  
+- 开发环境：项目根目录下的 `config`、`storage`、`logs`。
+- 打包运行：安装目录下的 `data`，例如 `D:\GaoKaoCountdown\data`。
+- 配置、管理密码、导入图片、日志和 WebView2 缓存均位于该目录。
 
-`elements`：设置元素  
-新建元素时，请先在列表中加入一个字典，格式参考以上示例  
-在字典中，`type`为元素类型，有`text`（文本），`$couragements`（标语）（可以在程序运行后从文件中读取，随机选取，可以刷新），`$days`（倒计时所剩时间）。`color`为字体颜色，设置参考背景色设置，`contents`为`text`类型**仅有的**键，值是文本文字，编辑时可以为中文，在使用后会自动转为utf编码，不用担心。`pos`为坐标，表示在窗口中位置，格式：x,y。`size`为**该元素**大小，设置不当可能会导致元素间遮挡！格式：width,height。`fontsize`为**字体大小**，值是整数。  
+## 重置管理密码
 
+- 开发环境：运行 `scripts\reset_security.bat`。
+- 已安装环境：开始菜单 → 高考倒计时 → 重置管理密码。
 
-## 标语修改
-打开目录下的`content.txt`文件，修改或添加，确保每行只有一个标语
+## 旧版本
 
+2.0.0 之前的 Tkinter 版本源码归档在 [src/legacy](src/legacy/README.md)。
 
+## 更新记录
 
-
+见 [CHANGELOG.md](CHANGELOG.md)。
