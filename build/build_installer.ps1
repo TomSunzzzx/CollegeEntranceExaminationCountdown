@@ -7,7 +7,7 @@ $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $OutputDir = Join-Path $PSScriptRoot "output"
 $AppDir = Join-Path $OutputDir "GaoKaoCountdown"
 $ExePath = Join-Path $AppDir "GaoKaoCountdown.exe"
-$SetupPath = Join-Path $OutputDir "GaoKaoCountdown-Setup-2.0.0.exe"
+$SetupPath = Join-Path $OutputDir "GaoKaoCountdown-Setup-2.1.0.exe"
 $BundledIscc = Join-Path $PSScriptRoot "tools\InnoSetup\ISCC.exe"
 
 if (-not $SkipExe) {
@@ -53,3 +53,4 @@ if (-not (Test-Path -LiteralPath $SetupPath)) {
 }
 $sizeMb = [Math]::Round((Get-Item -LiteralPath $SetupPath).Length / 1MB, 1)
 Write-Host "安装包构建完成：$SetupPath ($sizeMb MB)" -ForegroundColor Green
+

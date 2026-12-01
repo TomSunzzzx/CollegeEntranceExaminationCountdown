@@ -432,10 +432,11 @@ function openSecurityAlert() {
 
 function openAboutModal() {
     const shell = openModalShell("关于本软件", "", true);
+    shell.card.classList.add("about-dialog-card");
     const content = document.createElement("div");
     content.className = "about-modal";
     const title = document.createElement("h3");
-    title.textContent = `高考倒计时 v${STATE.app ? STATE.app.version : "2.0.0"}`;
+    title.textContent = `高考倒计时 v${STATE.app ? STATE.app.version : "2.1.0"}`;
     const appPath = STATE.app && STATE.app.path ? STATE.app.path : "";
     const lines = [
         "面向高考的一体机倒计时展示工具",
@@ -455,6 +456,8 @@ function openAboutModal() {
     });
     const actions = document.createElement("div");
     actions.className = "modal-actions";
+    const changelogButton = createButton("更新日志", "ghost", "clock");
+    changelogButton.addEventListener("click", openChangelogModal);
     const locationButton = createButton("打开程序位置", "ghost", "monitor");
     locationButton.addEventListener("click", openAppLocation);
     const githubButton = createButton("打开公司官网", "ghost", "link");
@@ -463,8 +466,49 @@ function openAboutModal() {
     });
     const closeButton = createButton("关闭", "primary");
     closeButton.addEventListener("click", closeModal);
-    actions.append(locationButton, githubButton, closeButton);
+    actions.append(changelogButton, locationButton, githubButton, closeButton);
     shell.form.append(content, actions);
+}
+
+async function openChangelogModal() {
+    try {
+        const notes = await apiCall("get_changelog");
+        const shell = openModalShell("更新日志", "", true);
+        shell.card.classList.add("changelog-card");
+        const list = document.createElement("div");
+        list.className = "changelog-list";
+        (notes || []).forEach(function renderNote(note) {
+            const section = document.createElement("section");
+            section.className = "changelog-version";
+            const heading = document.createElement("h3");
+            heading.textContent = `v${note.version}`;
+            if (note.title) {
+                const subtitle = document.createElement("span");
+                subtitle.textContent = note.title;
+                heading.appendChild(subtitle);
+            }
+            const items = document.createElement("ul");
+            (note.items || []).forEach(function renderItem(item) {
+                const listItem = document.createElement("li");
+                listItem.textContent = item;
+                items.appendChild(listItem);
+            });
+            section.append(heading, items);
+            list.appendChild(section);
+        });
+        const actions = document.createElement("div");
+        actions.className = "modal-actions";
+        const backButton = createButton("返回关于", "ghost", "chevron-left");
+        backButton.addEventListener("click", function backToAbout() {
+            openAboutModal();
+        });
+        const closeButton = createButton("关闭", "primary");
+        closeButton.addEventListener("click", closeModal);
+        actions.append(backButton, closeButton);
+        shell.form.append(list, actions);
+    } catch (error) {
+        showToast(error.message, "error");
+    }
 }
 
 async function openAppLocation() {

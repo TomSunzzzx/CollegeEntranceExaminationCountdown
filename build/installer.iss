@@ -1,5 +1,5 @@
 #define AppName "高考倒计时"
-#define AppVersion "2.0.0"
+#define AppVersion "2.1.0"
 #define AppPublisher "苏州矽励科技有限公司"
 #define AppURL "https://xili-ai.github.io/"
 #define AppExeName "GaoKaoCountdown.exe"
@@ -18,7 +18,7 @@ DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=output
-OutputBaseFilename=GaoKaoCountdown-Setup-2.0.0
+OutputBaseFilename=GaoKaoCountdown-Setup-2.1.0
 SetupIconFile=app.ico
 WizardImageFile=installer-wizard.bmp
 WizardSmallImageFile=installer-small.bmp
@@ -32,7 +32,7 @@ MinVersion=10.0
 CloseApplications=yes
 RestartApplications=no
 SetupLogging=yes
-VersionInfoVersion=2.0.0.0
+VersionInfoVersion=2.1.0.0
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} 安装程序
 VersionInfoProductName={#AppName}
@@ -101,3 +101,5 @@ begin
     end;
   end;
 end;
+
+

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 APP_NAME = "高考倒计时"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 APP_AUTHOR = "孙培煊"
 APP_COMPANY = "苏州矽励科技有限公司"
 APP_WEBSITE = "https://xili-ai.github.io/"
@@ -177,3 +177,4 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "encouragements": list(DEFAULT_ENCOURAGEMENTS),
     },
 }
+

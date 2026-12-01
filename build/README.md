@@ -23,7 +23,7 @@
 
 - 程序目录：`build\output\GaoKaoCountdown\`
 - 可执行文件：`build\output\GaoKaoCountdown\GaoKaoCountdown.exe`
-- 一键安装包：`build\output\GaoKaoCountdown-Setup-2.0.0.exe`
+- 一键安装包：`build\output\GaoKaoCountdown-Setup-2.1.0.exe`
 
 ## 安装行为
 
@@ -44,4 +44,5 @@
 
 - 当前安装包未做代码签名，首次运行可能触发 Windows SmartScreen 提示。
 - 安装包为当前用户安装；如需给多个 Windows 用户共用，需要改为 ProgramData/Program Files 方案。
+
 

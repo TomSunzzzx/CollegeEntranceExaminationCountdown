@@ -1237,6 +1237,61 @@ input[type="checkbox"].switch:checked::after {
     word-break: break-all;
 }
 
+.about-dialog-card {
+    width: min(560px, calc(100vw - 32px));
+}
+
+.about-dialog-card .modal-actions {
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
+.changelog-card {
+    width: min(560px, calc(100vw - 32px));
+}
+
+.changelog-list {
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+    margin: 4px 0 12px;
+    padding-right: 6px;
+}
+
+.changelog-version {
+    margin-bottom: 16px;
+}
+
+.changelog-version:last-child {
+    margin-bottom: 0;
+}
+
+.changelog-version h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 7px;
+    color: var(--ui-text);
+    font-size: 14px;
+}
+
+.changelog-version h3 span {
+    color: var(--ui-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.changelog-version ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #cbd5e1;
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.changelog-version li {
+    margin: 2px 0;
+}
+
 .modal-error {
     min-height: 18px;
     margin: 2px 0 8px;

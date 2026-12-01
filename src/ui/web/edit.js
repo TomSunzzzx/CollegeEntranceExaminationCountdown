@@ -21,6 +21,7 @@ const {
 } = C;
 
 const OPACITY_WARNING_THRESHOLD = 0.5;
+const MAX_SLOGANS = 200;
 
 const ELEMENT_LABELS = {
     text: "文本",
@@ -302,6 +303,14 @@ function bindEventsOnce() {
         });
     });
 
+    document.getElementById("btn-edit-add-slogan").addEventListener("click", handleAddSlogan);
+    document.getElementById("edit-slogan-input").addEventListener("keydown", function onSloganKeyDown(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            handleAddSlogan();
+        }
+    });
+
     document.getElementById("preview-viewport").addEventListener("mousedown", handlePreviewMouseDown);
     document.getElementById("preview-viewport").addEventListener("click", handlePreviewClick);
     document.getElementById("preview-viewport").addEventListener("mouseenter", function onPreviewEnter() {
@@ -348,6 +357,7 @@ function renderAll() {
     renderSkinList();
     renderElementList();
     renderInspector();
+    renderSloganLibrary();
     updatePreview();
     updateDirtyState();
 }
@@ -485,6 +495,7 @@ function switchToolTab(toolName) {
     if (toolName === "elements") {
         renderElementList();
         renderInspector();
+        renderSloganLibrary();
         updatePreview();
     } else if (toolName === "appearance") {
         syncAppearanceControls();
@@ -701,6 +712,77 @@ async function handleExportSkin() {
     } catch (error) {
         showToast(error.message, "error");
     }
+}
+
+function getSlogans() {
+    if (!STATE.draft.content || !Array.isArray(STATE.draft.content.encouragements)) {
+        STATE.draft.content = STATE.draft.content || {};
+        STATE.draft.content.encouragements = [];
+    }
+    return STATE.draft.content.encouragements;
+}
+
+function renderSloganLibrary() {
+    const container = document.getElementById("edit-slogan-list");
+    if (!container || !STATE.draft) {
+        return;
+    }
+    const slogans = getSlogans();
+    container.replaceChildren();
+    document.getElementById("edit-slogan-count").textContent = `${slogans.length} 条`;
+    if (!slogans.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-hint";
+        empty.textContent = "暂无标语";
+        container.appendChild(empty);
+        return;
+    }
+    slogans.forEach(function renderSlogan(text, index) {
+        const item = document.createElement("div");
+        item.className = "slogan-item";
+        item.appendChild(makeIcon("quote"));
+        const textNode = document.createElement("span");
+        textNode.className = "slogan-item-text";
+        textNode.textContent = text;
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "slogan-delete";
+        deleteButton.title = "删除此标语";
+        deleteButton.appendChild(makeIcon("trash"));
+        deleteButton.addEventListener("click", function deleteOnClick() {
+            slogans.splice(index, 1);
+            renderSloganLibrary();
+            updateDirtyState();
+        });
+        item.append(textNode, deleteButton);
+        container.appendChild(item);
+    });
+}
+
+function handleAddSlogan() {
+    if (!STATE.draft) {
+        return;
+    }
+    const input = document.getElementById("edit-slogan-input");
+    const value = input.value.trim();
+    if (!value) {
+        showToast("请输入标语内容", "error");
+        return;
+    }
+    const slogans = getSlogans();
+    if (slogans.includes(value)) {
+        showToast("这条标语已存在", "error");
+        return;
+    }
+    if (slogans.length >= MAX_SLOGANS) {
+        showToast(`标语数量不能超过 ${MAX_SLOGANS} 条`, "error");
+        return;
+    }
+    slogans.push(value);
+    input.value = "";
+    renderSloganLibrary();
+    updateDirtyState();
+    input.focus();
 }
 
 function renderElementList() {

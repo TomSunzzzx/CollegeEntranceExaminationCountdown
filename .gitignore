@@ -13,3 +13,4 @@ build/redist/
 build/payload/
 build/payload.7z
 build/sfx-config.txt
+build/releases/

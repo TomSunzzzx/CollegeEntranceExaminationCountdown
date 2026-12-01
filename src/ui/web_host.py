@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 import webview
 
 from ..app import config as app_config
+from ..app.release_notes import RELEASE_NOTES
 from ..services.countdown_service import CountdownService
 from ..services.media_service import MediaService
 from ..services.schedule_service import ScheduleService
@@ -568,6 +569,10 @@ class JsApi:
                 "path": str(app_config.BASE_DIR),
             }
         )
+
+    def get_changelog(self) -> Dict[str, Any]:
+        """返回版本更新记录。"""
+        return success(RELEASE_NOTES)
 
     def report_client_error(self, message: str, stack: str = "") -> Dict[str, Any]:
         """记录前端错误。"""

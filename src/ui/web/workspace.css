@@ -495,6 +495,79 @@
     margin: 0 auto;
 }
 
+.slogan-library {
+    margin-top: 12px;
+}
+
+.slogan-add-row {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 12px;
+}
+
+.slogan-add-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.slogan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.slogan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--ui-border);
+    border-radius: 9px;
+    background: rgba(2, 6, 23, 0.3);
+}
+
+.slogan-item > svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    margin-top: 2px;
+    color: var(--ui-accent);
+}
+
+.slogan-item-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.slogan-delete {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ui-muted);
+    cursor: pointer;
+}
+
+.slogan-delete:hover {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--ui-danger);
+}
+
+.slogan-delete svg {
+    width: 15px;
+    height: 15px;
+}
+
 @media (max-width: 620px) {
     .schedule-body {
         grid-template-columns: 1fr;
