@@ -56,14 +56,22 @@ window.appEvents = {
     },
 };
 
-document.addEventListener("pywebviewready", bootstrap);
+function startBootstrap() {
+    if (STATE.initialized || STATE.isStarting) {
+        return;
+    }
+    if (window.pywebview && window.pywebview.api) {
+        bootstrap();
+        return;
+    }
+    setTimeout(startBootstrap, 100);
+}
+
+document.addEventListener("pywebviewready", startBootstrap);
 window.addEventListener("DOMContentLoaded", function onDomReady() {
-    setTimeout(function checkBridge() {
-        if (window.pywebview && window.pywebview.api) {
-            bootstrap();
-        }
-    }, 80);
+    setTimeout(startBootstrap, 80);
 });
+setTimeout(startBootstrap, 300);
 
 async function bootstrap() {
     if (STATE.initialized || STATE.isStarting) {
@@ -233,6 +241,7 @@ function bindStaticEventsOnce() {
     document.addEventListener("app:modal-state", function onModalState(event) {
         STATE.modalActive = Boolean(event.detail && event.detail.open);
         applyMainOpacity();
+        apiCall("set_main_modal_state", STATE.modalActive).catch(reportClientError);
     });
     let resizeFrame = 0;
     window.addEventListener("resize", function onWindowResize() {

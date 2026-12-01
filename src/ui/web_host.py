@@ -410,6 +410,24 @@ class JsApi:
         except Exception as error:
             return self.handle_exception("切换窗口透明度失败", error)
 
+    def set_main_modal_state(self, active: bool) -> Dict[str, Any]:
+        """弹窗打开时提升主窗口，关闭后恢复置底。"""
+        try:
+            host = get_app_host()
+            window = host.main_window
+            WindowStateService.modal_open = bool(active)
+            if active:
+                WindowStateService.set_opacity(window, 1.0)
+                win32_window.set_topmost(window, True)
+            else:
+                win32_window.set_topmost(window, False)
+                window_data = host.config_data.get("window", {})
+                if bool(window_data.get("always_bottom", True)):
+                    win32_window.send_to_bottom(window)
+            return success({"active": bool(active)})
+        except Exception as error:
+            return self.handle_exception("切换窗口弹窗状态失败", error)
+
     def restore_opacity(self, opacity: Any) -> Dict[str, Any]:
         """撤销保存后的透明度过低设置。"""
         try:

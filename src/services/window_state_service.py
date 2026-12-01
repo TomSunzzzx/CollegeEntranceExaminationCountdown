@@ -19,6 +19,7 @@ class WindowStateService:
     OPACITY_WARNING_THRESHOLD = 0.5
     main_window: Any = None
     settings_open = False
+    modal_open = False
     is_closing = False
     bottom_stop_event = threading.Event()
     bottom_thread: Optional[threading.Thread] = None
@@ -31,6 +32,7 @@ class WindowStateService:
         """初始化主窗口状态。"""
         cls.main_window = window
         cls.settings_open = False
+        cls.modal_open = False
         cls.is_closing = False
         cls.apply_main_window(window, config_data)
         cls.start_bottom_keeper(window, config_data)
@@ -83,7 +85,7 @@ class WindowStateService:
         """周期性将主窗口置于底层。"""
         logger = get_logger(__name__)
         while not cls.bottom_stop_event.wait(cls.BOTTOM_CHECK_INTERVAL):
-            if cls.is_closing or cls.settings_open:
+            if cls.is_closing or cls.settings_open or cls.modal_open:
                 continue
             try:
                 if getattr(window, "hidden", False) or getattr(window, "minimized", False):
