@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+config/
+storage/
+backup/
+build/output/
+build/work/
+build/tools/
+build/redist/
+build/payload/
+build/payload.7z
+build/sfx-config.txt
